@@ -11,6 +11,7 @@ import wishlistRoutes from "./routes/wishlist.js";
 import adminRoutes from "./routes/admin.js";
 import deliveryRoutes from "./routes/deliveries.js";
 import workspaceRoutes from "./routes/workspace.js";
+import { prisma } from "./lib/prisma.js";
 
 const loginRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -58,11 +59,22 @@ app.use(
 
 app.use(express.json({ limit: "10mb" }));
 
-app.get("/api/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    message: "Artist-Wrld API is running.",
-  });
+app.get("/api/health", async (_req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1 AS connected`;
+
+    res.status(200).json({
+      status: "ok",
+      message: "Artist-Wrld API and database are connected.",
+      database: "connected",
+    });
+  } catch {
+    res.status(503).json({
+      status: "error",
+      message: "Database connection unavailable.",
+      database: "disconnected",
+    });
+  }
 });
 
 app.use("/api/auth/login", loginRateLimit);
@@ -122,15 +134,3 @@ app.use(
 app.listen(port, () => {
   console.log(`Artist-Wrld API is running on http://localhost:${port}`);
 });
-
-
-
-
-
-
-
-
-
-
-
-
