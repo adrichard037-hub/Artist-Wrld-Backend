@@ -68,7 +68,12 @@ app.get("/api/health", async (_req, res) => {
       message: "Artist-Wrld API and database are connected.",
       database: "connected",
     });
-  } catch {
+  } catch (error) {
+    console.error(
+      "Database health check failed:",
+      error instanceof Error ? error.message : "Unknown database error"
+    );
+
     res.status(503).json({
       status: "error",
       message: "Database connection unavailable.",
