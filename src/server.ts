@@ -69,10 +69,7 @@ app.get("/api/health", async (_req, res) => {
       database: "connected",
     });
   } catch (error) {
-    console.error(
-      "Database health check failed:",
-      error instanceof Error ? error.message : "Unknown database error"
-    );
+    console.error("Database health check failed - full details:", error);
 
     res.status(503).json({
       status: "error",
