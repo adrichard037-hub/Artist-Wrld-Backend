@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 model artistprofile {
@@ -12,7 +12,7 @@ model artistprofile {
   userId       String   @unique(map: "ArtistProfile_userId_key")
   bio          String?  @db.Text
   location     String?
-  profileImage String?  @db.LongText
+  profileImage String?  @db.Text
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -26,7 +26,7 @@ model artwork {
   category          String              @db.VarChar(80)
   description       String?             @db.Text
   price             Decimal             @db.Decimal(12, 2)
-  image             String?             @db.LongText
+  image             String?             @db.Text
   status            String              @default("Draft") @db.VarChar(30)
   views             Int                 @default(0)
   sales             Int                 @default(0)
@@ -63,7 +63,7 @@ model buyerprofile {
   id           String   @id @default(cuid())
   userId       String   @unique(map: "BuyerProfile_userId_key")
   location     String?
-  profileImage String?  @db.LongText
+  profileImage String?  @db.Text
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -136,7 +136,7 @@ model deliveryprofile {
   userId      String   @unique(map: "DeliveryProfile_userId_key")
   phone       String?
   serviceArea String?
-  avatar      String?  @db.LongText
+  avatar      String?  @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
